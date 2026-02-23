@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+*.db
+dist/
+build/
+*.apk
+.idea/
+.minimax/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.serena/
+*.log
