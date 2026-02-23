@@ -1,0 +1,1465 @@
+# 榆林学院智慧校园助手 - 现代化UI界面
+# 设计风格: 新中式现代风
+
+# 导入模块
+#:import os os
+
+# 颜色定义 - 新中式调色板
+#:set PRIMARY '#A80000'        # 榆林红
+#:set PRIMARY_DARK '#8B0000'   # 深红
+#:set PRIMARY_LIGHT '#C41E3A'  # 亮红
+#:set INK '#1a1a1a'           # 墨黑
+#:set INK_LIGHT '#3d3d3d'     # 浅墨
+#:set PAPER '#faf8f5'         # 宣纸白
+#:set PAPER_DARK '#f0ebe3'    # 暖灰
+#:set GOLD '#c9a227'          # 古金色
+
+# ==================== 根界面 ====================
+MyScreenManager:
+    LoginScreen:
+        name: 'login'
+    
+    MainScreen:
+        name: 'main'
+    
+    ScheduleScreen:
+        name: 'schedule'
+    
+    InfoScreen:
+        name: 'info'
+    
+    MapScreen:
+        name: 'map'
+    
+    ProfileScreen:
+        name: 'profile'
+
+# ==================== 登录界面 ====================
+<LoginScreen>:
+    name: 'login'
+    username: username
+    password: password
+
+    FloatLayout:
+        # 渐变背景
+        canvas.before:
+            Color:
+                rgb: 0.98, 0.97, 0.96
+            Rectangle:
+                pos: self.pos
+                size: self.size
+            # 装饰性圆形
+            Color:
+                rgba: 0.66, 0, 0, 0.05
+            Ellipse:
+                pos: -100, root.height * 0.6
+                size: 400, 400
+            Ellipse:
+                pos: root.width * 0.7, -100
+                size: 300, 300
+
+        # Logo区域
+        BoxLayout:
+            pos_hint: {'center_x': 0.5, 'y': 0.52}
+            size_hint: None, None
+            size: 120, 120
+            canvas:
+                Color:
+                    rgb: 0.66, 0, 0
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [20]
+
+            Label:
+                text: '榆'
+                font_size: '48sp'
+                bold: True
+                color: 1, 1, 1, 1
+                halign: 'center'
+                valign: 'middle'
+
+        # 欢迎文字
+        Label:
+            text: '榆林学院'
+            font_size: '32sp'
+            bold: True
+            color: 0.1, 0.1, 0.1, 1
+            pos_hint: {'center_x': 0.5, 'y': 0.38}
+            font_name: 'SimHei'
+
+        Label:
+            text: '智慧校园助手'
+            font_size: '16sp'
+            color: 0.4, 0.4, 0.4, 1
+            pos_hint: {'center_x': 0.5, 'y': 0.33}
+
+        # 登录卡片 - 现代化圆角卡片设计
+        BoxLayout:
+            pos_hint: {'center_x': 0.5, 'y': 0.08}
+            size_hint: 0.88, 0.38
+            padding: 0
+            canvas:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [24]
+                # 顶部装饰线
+                Color:
+                    rgb: 0.66, 0, 0
+                RoundedRectangle:
+                    pos: self.pos[0], self.pos[1] + self.height - 4
+                    size: self.width, 4
+                    radius: [24, 24, 0, 0]
+
+            GridLayout:
+                cols: 1
+                spacing: 16
+                padding: 28
+                size_hint: 1, 1
+
+                # 用户名输入
+                BoxLayout:
+                    size_hint_y: None
+                    height: 56
+                    padding: [16, 0]
+                    canvas:
+                        Color:
+                            rgba: 0.96, 0.94, 0.91, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12]
+                    
+                    TextInput:
+                        id: username
+                        hint_text: '请输入学号'
+                        size_hint_x: 0.9
+                        background_color: 0, 0, 0, 0
+                        foreground_color: 0.1, 0.1, 0.1, 1
+                        cursor_color: 0.66, 0, 0, 1
+                        multiline: False
+                        padding: [0, 20]
+
+                # 密码输入
+                BoxLayout:
+                    size_hint_y: None
+                    height: 56
+                    padding: [16, 0]
+                    canvas:
+                        Color:
+                            rgba: 0.96, 0.94, 0.91, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12]
+                    
+                    TextInput:
+                        id: password
+                        hint_text: '请输入密码'
+                        size_hint_x: 0.9
+                        background_color: 0, 0, 0, 0
+                        foreground_color: 0.1, 0.1, 0.1, 1
+                        cursor_color: 0.66, 0, 0, 1
+                        multiline: False
+                        password: True
+                        padding: [0, 20]
+
+                # 错误信息
+                Label:
+                    id: error_msg
+                    text: root.error_msg
+                    color: 0.9, 0.2, 0.2, 1
+                    size_hint_y: None
+                    height: 24
+                    font_size: '13sp'
+                    markup: True
+
+                # 登录按钮 - 现代渐变风格
+                Button:
+                    text: '登 录'
+                    size_hint_y: None
+                    height: 54
+                    background_color: 0, 0, 0, 0
+                    color: 1, 1, 1, 1
+                    bold: True
+                    font_size: '17sp'
+                    on_press: root.on_login()
+                    canvas.before:
+                        Color:
+                            rgb: 0.66, 0, 0
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [12]
+
+        # 底部信息
+        Label:
+            text: '默认账号: student / 123456'
+            font_size: '12sp'
+            color: 0.6, 0.6, 0.6, 1
+            pos_hint: {'center_x': 0.5, 'y': 0.02}
+
+
+# ==================== 主界面 ====================
+<MainScreen>:
+    name: 'main'
+    username: username
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        # 顶部标题栏 - 现代渐变
+        BoxLayout:
+            size_hint_y: None
+            height: 64
+            padding: [20, 0]
+            canvas:
+                Color:
+                    rgb: 0.1, 0.1, 0.1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            # 底部装饰线
+            canvas.after:
+                Color:
+                    rgb: 0.66, 0, 0
+                Rectangle:
+                    pos: self.pos[0], self.pos[1]
+                    size: self.width, 2
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_x: 0.7
+                
+                # Logo
+                BoxLayout:
+                    size_hint: None, None
+                    size: 40, 40
+                    canvas:
+                        Color:
+                            rgb: 0.66, 0, 0
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [10]
+                    
+                    Label:
+                        text: '榆'
+                        font_size: '20sp'
+                        bold: True
+                        color: 1, 1, 1, 1
+                        halign: 'center'
+
+                Label:
+                    text: '智慧校园'
+                    font_size: '20sp'
+                    bold: True
+                    color: 1, 1, 1, 1
+                    valign: 'middle'
+                    padding: [10, 0]
+
+            # 用户信息
+            BoxLayout:
+                size_hint_x: 0.3
+                size_hint_y: None
+                height: 64
+                padding: [0, 12]
+                
+                BoxLayout:
+                    size_hint: None, None
+                    size: 36, 36
+                    canvas:
+                        Color:
+                            rgb: 0.66, 0, 0
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [18]
+                    
+                    Label:
+                        text: root.username[0].upper() if root.username else 'S'
+                        font_size: '16sp'
+                        bold: True
+                        color: 1, 1, 1, 1
+                        halign: 'center'
+                        valign: 'middle'
+
+        # 导航标签 - 现代胶囊设计
+        BoxLayout:
+            size_hint_y: None
+            height: 56
+            padding: [16, 8]
+            spacing: 8
+            canvas:
+                Color:
+                    rgb: 0.98, 0.97, 0.96
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            # 首页
+            Button:
+                id: nav_home
+                text: '首页'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 1, 1, 1, 1
+                bold: True
+                font_size: '14sp'
+                on_press: root.manager.current = 'home'
+                canvas.before:
+                    Color:
+                        rgb: 0.66, 0, 0
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+            # 课表
+            Button:
+                text: '课表'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '14sp'
+                on_press: root.manager.current = 'schedule'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+            # 资讯
+            Button:
+                text: '资讯'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '14sp'
+                on_press: root.manager.current = 'info'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+            # 地图
+            Button:
+                text: '地图'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '14sp'
+                on_press: root.manager.current = 'map'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+            # 我的
+            Button:
+                text: '我的'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '14sp'
+                on_press: root.manager.current = 'profile'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+        # 内容区域
+        ScreenManager:
+            id: sm
+            transition: SlideTransition()
+
+            MainHomeScreen:
+                name: 'main'
+            ScheduleScreen:
+                name: 'schedule'
+            InfoScreen:
+                name: 'info'
+            MapScreen:
+                name: 'map'
+            ProfileScreen:
+                name: 'profile'
+
+
+# ==================== 首页 ====================
+<MainHomeScreen>:
+    name: 'main'
+
+    ScrollView:
+        do_scroll_x: False
+
+        BoxLayout:
+            orientation: 'vertical'
+            padding: [16, 20]
+            spacing: 16
+            size_hint_y: None
+            height: self.minimum_height
+
+            # 欢迎卡片 - 现代渐变设计
+            BoxLayout:
+                size_hint_y: None
+                height: 120
+                padding: 24
+                canvas:
+                    Color:
+                        rgb: 0.1, 0.1, 0.1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+                canvas.after:
+                    Color:
+                        rgba: 0.79, 0.64, 0.15, 0.1
+                    Ellipse:
+                        pos: root.width * 0.6, root.height * 0.3
+                        size: 200, 200
+
+                BoxLayout:
+                    orientation: 'vertical'
+                    spacing: 8
+                    
+                    Label:
+                        text: '欢迎回来！'
+                        font_size: '28sp'
+                        bold: True
+                        color: 1, 1, 1, 1
+
+                    Label:
+                        text: '今天有 3 节课'
+                        font_size: '14sp'
+                        color: 0.8, 0.8, 0.8, 1
+
+            # 统计卡片行
+            BoxLayout:
+                size_hint_y: None
+                height: 100
+                spacing: 12
+
+                # 课程统计
+                BoxLayout:
+                    size_hint_x: 1
+                    padding: 16
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [16]
+                        Color:
+                            rgb: 0.66, 0, 0
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: [6, self.height]
+                            radius: [3, 0, 0, 3]
+
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 4
+
+                        Label:
+                            text: '12'
+                            font_size: '32sp'
+                            bold: True
+                            color: 0.66, 0, 0, 1
+
+                        Label:
+                            text: '本周课程'
+                            font_size: '12sp'
+                            color: 0.5, 0.5, 0.5, 1
+
+                # 通知统计
+                BoxLayout:
+                    size_hint_x: 1
+                    padding: 16
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [16]
+                        Color:
+                            rgb: 0.79, 0.64, 0.15
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: [6, self.height]
+                            radius: [3, 0, 0, 3]
+
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 4
+
+                        Label:
+                            text: '8'
+                            font_size: '32sp'
+                            bold: True
+                            color: 0.79, 0.64, 0.15, 1
+
+                        Label:
+                            text: '未读通知'
+                            font_size: '12sp'
+                            color: 0.5, 0.5, 0.5, 1
+
+            # 快捷功能
+            BoxLayout:
+                padding: 20
+                spacing: 12
+                canvas:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+                BoxLayout:
+                    orientation: 'vertical'
+                    spacing: 16
+
+                    Label:
+                        text: '快捷功能'
+                        font_size: '17sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: None
+                        height: 24
+
+                    GridLayout:
+                        cols: 4
+                        spacing: 12
+
+                        # 查课表
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 8
+                            size_hint_y: None
+                            height: 80
+
+                            BoxLayout:
+                                size_hint_y: None
+                                height: 52
+                                size_hint_x: 1
+                                padding: 12
+                                canvas:
+                                    Color:
+                                        rgba: 0.66, 0, 0, 0.08
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [14]
+                                Label:
+                                    text: '📚'
+                                    font_size: '24sp'
+                                    halign: 'center'
+
+                            Label:
+                                text: '查课表'
+                                font_size: '12sp'
+                                color: 0.4, 0.4, 0.4, 1
+                                halign: 'center'
+
+                        # 看资讯
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 8
+                            size_hint_y: None
+                            height: 80
+
+                            BoxLayout:
+                                size_hint_y: None
+                                height: 52
+                                size_hint_x: 1
+                                padding: 12
+                                canvas:
+                                    Color:
+                                        rgba: 0.79, 0.64, 0.15, 0.1
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [14]
+                                Label:
+                                    text: '📰'
+                                    font_size: '24sp'
+                                    halign: 'center'
+
+                            Label:
+                                text: '看资讯'
+                                font_size: '12sp'
+                                color: 0.4, 0.4, 0.4, 1
+                                halign: 'center'
+
+                        # 校园地图
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 8
+                            size_hint_y: None
+                            height: 80
+
+                            BoxLayout:
+                                size_hint_y: None
+                                height: 52
+                                size_hint_x: 1
+                                padding: 12
+                                canvas:
+                                    Color:
+                                        rgba: 0.2, 0.4, 0.6, 0.1
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [14]
+                                Label:
+                                    text: '🗺️'
+                                    font_size: '24sp'
+                                    halign: 'center'
+
+                            Label:
+                                text: '校园地图'
+                                font_size: '12sp'
+                                color: 0.4, 0.4, 0.4, 1
+                                halign: 'center'
+
+                        # 竞赛管理
+                        BoxLayout:
+                            orientation: 'vertical'
+                            spacing: 8
+                            size_hint_y: None
+                            height: 80
+
+                            BoxLayout:
+                                size_hint_y: None
+                                height: 52
+                                size_hint_x: 1
+                                padding: 12
+                                canvas:
+                                    Color:
+                                        rgba: 0.3, 0.5, 0.3, 0.1
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [14]
+                                Label:
+                                    text: '🏆'
+                                    font_size: '24sp'
+                                    halign: 'center'
+
+                            Label:
+                                text: '竞赛'
+                                font_size: '12sp'
+                                color: 0.4, 0.4, 0.4, 1
+                                halign: 'center'
+
+            # 最新通知
+            BoxLayout:
+                padding: 20
+                spacing: 12
+                canvas:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [20]
+
+                BoxLayout:
+                    orientation: 'vertical'
+                    spacing: 12
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 24
+                        
+                        Label:
+                            text: '最新通知'
+                            font_size: '17sp'
+                            bold: True
+                            color: 0.1, 0.1, 0.1, 1
+
+                        Button:
+                            text: '更多 >'
+                            size_hint_x: None
+                            width: 70
+                            background_color: 0, 0, 0, 0
+                            color: 0.6, 0.6, 0.6, 1
+                            font_size: '13sp'
+
+                    # 通知项
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 50
+                        padding: [0, 8]
+                        canvas:
+                            Color:
+                                rgba: 0.96, 0.94, 0.91, 0.5
+                            Line:
+                                points: [self.pos[0], self.pos[1], self.pos[0] + self.width, self.pos[1]]
+                        Label:
+                            text: '• 2024年春季学期选课通知'
+                            font_size: '14sp'
+                            color: 0.3, 0.3, 0.3, 1
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 50
+                        padding: [0, 8]
+                        canvas:
+                            Color:
+                                rgba: 0.96, 0.94, 0.91, 0.5
+                            Line:
+                                points: [self.pos[0], self.pos[1], self.pos[0] + self.width, self.pos[1]]
+                        Label:
+                            text: '• 图书馆新增电子资源'
+                            font_size: '14sp'
+                            color: 0.3, 0.3, 0.3, 1
+
+
+# ==================== 课表界面 ====================
+<ScheduleScreen>:
+    name: 'schedule'
+    course_list: course_list
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        # 顶部标题
+        BoxLayout:
+            size_hint_y: None
+            height: 64
+            padding: 20
+            canvas:
+                Color:
+                    rgb: 0.66, 0, 0
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: '我的课表'
+                font_size: '22sp'
+                bold: True
+                color: 1, 1, 1, 1
+
+            Button:
+                text: '+ 添加'
+                size_hint_x: None
+                width: 80
+                background_color: 0, 0, 0, 0
+                color: 1, 1, 1, 1
+                bold: True
+
+        # 星期选择
+        BoxLayout:
+            size_hint_y: None
+            height: 56
+            padding: [12, 8]
+            spacing: 8
+            canvas:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Button:
+                text: '周一'
+                size_hint_x: 1
+                background_color: 0.66, 0, 0, 1
+                color: 1, 1, 1, 1
+                font_size: '13sp'
+
+            Button:
+                text: '周二'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '13sp'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+            Button:
+                text: '周三'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '13sp'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+            Button:
+                text: '周四'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '13sp'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+            Button:
+                text: '周五'
+                size_hint_x: 1
+                background_color: 0, 0, 0, 0
+                color: 0.4, 0.4, 0.4, 1
+                font_size: '13sp'
+                canvas.before:
+                    Color:
+                        rgba: 0.96, 0.94, 0.91, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [12]
+
+        # 课程列表
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 16
+                spacing: 12
+                size_hint_y: None
+                height: self.minimum_height
+
+                # 课程卡片 1
+                BoxLayout:
+                    size_hint_y: None
+                    height: 100
+                    padding: 16
+                    spacing: 12
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [16]
+                    
+                    # 左边时间条
+                    BoxLayout:
+                        size_hint: None, None
+                        size: [60, 68]
+                        orientation: 'vertical'
+                        spacing: 4
+                        canvas:
+                            Color:
+                                rgb: 0.66, 0, 0
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8]
+
+                        Label:
+                            text: '08:00'
+                            font_size: '12sp'
+                            bold: True
+                            color: 1, 1, 1, 1
+                            halign: 'center'
+
+                        Label:
+                            text: '09:40'
+                            font_size: '10sp'
+                            color: 1, 1, 1, 0.8
+                            halign: 'center'
+
+                    # 课程信息
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 6
+
+                        Label:
+                            text: '数据结构'
+                            font_size: '17sp'
+                            bold: True
+                            color: 0.1, 0.1, 0.1, 1
+
+                        Label:
+                            text: '张教授 | 教学楼A301'
+                            font_size: '13sp'
+                            color: 0.5, 0.5, 0.5, 1
+
+                # 课程卡片 2
+                BoxLayout:
+                    size_hint_y: None
+                    height: 100
+                    padding: 16
+                    spacing: 12
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [16]
+                    
+                    BoxLayout:
+                        size_hint: None, None
+                        size: [60, 68]
+                        orientation: 'vertical'
+                        spacing: 4
+                        canvas:
+                            Color:
+                                rgb: 0.79, 0.64, 0.15
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [8]
+
+                        Label:
+                            text: '10:00'
+                            font_size: '12sp'
+                            bold: True
+                            color: 1, 1, 1, 1
+                            halign: 'center'
+
+                        Label:
+                            text: '11:40'
+                            font_size: '10sp'
+                            color: 1, 1, 1, 0.8
+                            halign: 'center'
+
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 6
+
+                        Label:
+                            text: '操作系统'
+                            font_size: '17sp'
+                            bold: True
+                            color: 0.1, 0.1, 0.1, 1
+
+                        Label:
+                            text: '李老师 | 实验楼B205'
+                            font_size: '13sp'
+                            color: 0.5, 0.5, 0.5, 1
+
+
+# ==================== 资讯界面 ====================
+<InfoScreen>:
+    name: 'info'
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        BoxLayout:
+            size_hint_y: None
+            height: 64
+            padding: 20
+            canvas:
+                Color:
+                    rgb: 0.66, 0, 0
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: '资讯中心'
+                font_size: '22sp'
+                bold: True
+                color: 1, 1, 1, 1
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 16
+                spacing: 12
+                size_hint_y: None
+                height: self.minimum_height
+
+                # 资讯卡片 1
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: 16
+                    spacing: 10
+                    size_hint_y: None
+                    height: 100
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [16]
+
+                    Label:
+                        text: '榆林学院举办2024年春季运动会'
+                        font_size: '15sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        text_size: self.width, None
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 24
+
+                        BoxLayout:
+                            size_hint: None, None
+                            size: [60, 24]
+                            canvas:
+                                Color:
+                                    rgb: 0.66, 0, 0
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [12]
+
+                            Label:
+                                text: '校园活动'
+                                font_size: '11sp'
+                                color: 1, 1, 1, 1
+                                halign: 'center'
+                                valign: 'middle'
+
+                        Label:
+                            text: '2024-03-15'
+                            font_size: '12sp'
+                            color: 0.6, 0.6, 0.6, 1
+                            valign: 'middle'
+
+                # 资讯卡片 2
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: 16
+                    spacing: 10
+                    size_hint_y: None
+                    height: 100
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [16]
+
+                    Label:
+                        text: '关于开展2024年大学生创新创业大赛的通知'
+                        font_size: '15sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        text_size: self.width, None
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 24
+
+                        BoxLayout:
+                            size_hint: None, None
+                            size: [60, 24]
+                            canvas:
+                                Color:
+                                    rgb: 0.79, 0.64, 0.15
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [12]
+
+                            Label:
+                                text: '竞赛通知'
+                                font_size: '11sp'
+                                color: 1, 1, 1, 1
+                                halign: 'center'
+                                valign: 'middle'
+
+                        Label:
+                            text: '2024-03-14'
+                            font_size: '12sp'
+                            color: 0.6, 0.6, 0.6, 1
+                            valign: 'middle'
+
+
+# ==================== 地图界面 ====================
+<MapScreen>:
+    name: 'map'
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        BoxLayout:
+            size_hint_y: None
+            height: 64
+            padding: 20
+            canvas:
+                Color:
+                    rgb: 0.66, 0, 0
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: '校园地图'
+                font_size: '22sp'
+                bold: True
+                color: 1, 1, 1, 1
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 16
+                spacing: 16
+                size_hint_y: None
+                height: self.minimum_height
+
+                # 地图预览区
+                BoxLayout:
+                    size_hint_y: None
+                    height: 280
+                    canvas:
+                        Color:
+                            rgba: 0.96, 0.94, 0.91, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [20]
+
+                    Label:
+                        text: '🗺️'
+                        font_size: '64sp'
+                        halign: 'center'
+                        valign: 'middle'
+
+                # 地点列表
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: 16
+                    spacing: 10
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [20]
+
+                    Label:
+                        text: '热门地点'
+                        font_size: '17sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: None
+                        height: 30
+
+                    GridLayout:
+                        cols: 2
+                        spacing: 10
+                        size_hint_y: None
+                        height: 200
+
+                        # 教学楼A
+                        BoxLayout:
+                            size_hint_y: None
+                            height: 90
+                            padding: 14
+                            spacing: 8
+                            canvas:
+                                Color:
+                                    rgba: 0.96, 0.94, 0.91, 1
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [14]
+                            
+                            BoxLayout:
+                                size_hint: None, None
+                                size: [50, 50]
+                                canvas:
+                                    Color:
+                                        rgba: 0.66, 0, 0, 0.1
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [12]
+                                Label:
+                                    text: '🏫'
+                                    font_size: '24sp'
+                                    halign: 'center'
+
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 4
+                                Label:
+                                    text: '教学楼A'
+                                    font_size: '14sp'
+                                    bold: True
+                                    color: 0.2, 0.2, 0.2, 1
+                                Label:
+                                    text: '主要教学楼'
+                                    font_size: '11sp'
+                                    color: 0.6, 0.6, 0.6, 1
+
+                        # 图书馆
+                        BoxLayout:
+                            size_hint_y: None
+                            height: 90
+                            padding: 14
+                            spacing: 8
+                            canvas:
+                                Color:
+                                    rgba: 0.96, 0.94, 0.91, 1
+                                RoundedRectangle:
+                                    pos: self.pos
+                                    size: self.size
+                                    radius: [14]
+                            
+                            BoxLayout:
+                                size_hint: None, None
+                                size: [50, 50]
+                                canvas:
+                                    Color:
+                                        rgba: 0.79, 0.64, 0.15, 0.15
+                                    RoundedRectangle:
+                                        pos: self.pos
+                                        size: self.size
+                                        radius: [12]
+                                Label:
+                                    text: '📚'
+                                    font_size: '24sp'
+                                    halign: 'center'
+
+                            BoxLayout:
+                                orientation: 'vertical'
+                                spacing: 4
+                                Label:
+                                    text: '图书馆'
+                                    font_size: '14sp'
+                                    bold: True
+                                    color: 0.2, 0.2, 0.2, 1
+                                Label:
+                                    text: '自习阅览'
+                                    font_size: '11sp'
+                                    color: 0.6, 0.6, 0.6, 1
+
+
+# ==================== 个人中心 ====================
+<ProfileScreen>:
+    name: 'profile'
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        BoxLayout:
+            size_hint_y: None
+            height: 64
+            padding: 20
+            canvas:
+                Color:
+                    rgb: 0.66, 0, 0
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: '个人中心'
+                font_size: '22sp'
+                bold: True
+                color: 1, 1, 1, 1
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                orientation: 'vertical'
+                padding: 16
+                spacing: 16
+                size_hint_y: None
+                height: self.minimum_height
+
+                # 头像区域
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: 32
+                    spacing: 12
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [20]
+
+                    BoxLayout:
+                        size_hint: None, None
+                        size: [80, 80]
+                        canvas:
+                            Color:
+                                rgb: 0.66, 0, 0
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [40]
+
+                        Label:
+                            text: 'S'
+                            font_size: '36sp'
+                            bold: True
+                            color: 1, 1, 1, 1
+                            halign: 'center'
+                            valign: 'middle'
+
+                    Label:
+                        text: '学生用户'
+                        font_size: '20sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+
+                    Label:
+                        text: '学号: student'
+                        font_size: '14sp'
+                        color: 0.5, 0.5, 0.5, 1
+
+                # 设置项
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: 16
+                    spacing: 0
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [20]
+
+                    # 提醒设置
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 56
+                        padding: [12, 0]
+                        
+                        Label:
+                            text: '课前提醒'
+                            font_size: '15sp'
+                            color: 0.2, 0.2, 0.2, 1
+
+                        CheckBox:
+                            size_hint_x: None
+                            width: 50
+                            active: True
+                            color: 0.66, 0, 0, 1
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 1
+                        padding: [12, 0]
+                        canvas:
+                            Color:
+                                rgba: 0.96, 0.94, 0.91, 1
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 56
+                        padding: [12, 0]
+                        
+                        Label:
+                            text: '资讯通知'
+                            font_size: '15sp'
+                            color: 0.2, 0.2, 0.2, 1
+
+                        CheckBox:
+                            size_hint_x: None
+                            width: 50
+                            active: True
+                            color: 0.66, 0, 0, 1
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 1
+                        padding: [12, 0]
+                        canvas:
+                            Color:
+                                rgba: 0.96, 0.94, 0.91, 1
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: 56
+                        padding: [12, 0]
+                        
+                        Label:
+                            text: '竞赛提醒'
+                            font_size: '15sp'
+                            color: 0.2, 0.2, 0.2, 1
+
+                        CheckBox:
+                            size_hint_x: None
+                            width: 50
+                            color: 0.66, 0, 0, 1
+
+                # 关于
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: 20
+                    canvas:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [20]
+
+                    Label:
+                        text: '关于'
+                        font_size: '17sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+
+                    Label:
+                        text: '榆林学院智慧校园助手 v1.0.0'
+                        font_size: '13sp'
+                        color: 0.5, 0.5, 0.5, 1
+
+                # 退出按钮
+                Button:
+                    text: '退出登录'
+                    size_hint_y: None
+                    height: 54
+                    background_color: 0, 0, 0, 0
+                    color: 0.9, 0.2, 0.2, 1
+                    bold: True
+                    font_size: '16sp'
+                    canvas.before:
+                        Color:
+                            rgba: 0.9, 0.2, 0.2, 0.1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [14]

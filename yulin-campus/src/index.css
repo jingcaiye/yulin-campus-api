@@ -1,0 +1,863 @@
+/* 榆林学院智慧校园助手 - 新中式学院风设计系统 */
+/* 设计理念：数字书院 - 传统书院美学与现代科技的融合 */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* 新中式传统配色 - 源自中国传统色谱 */
+  --color-yulin-red: #8B2323;           /* 榆林红 - 朱砂 */
+  --color-yulin-crimson: #A80000;       /* 深红 - 胭脂 */
+  --color-yulin-vermillion: #C41E3A;    /* 银朱 */
+  --color-ink-black: #1A1A1A;           /* 墨黑 */
+  --color-ink-light: #3D3D3D;           /* 淡墨 */
+  --color-ink-muted: #5C5C5C;           /* 灰墨 */
+  --color-paper-white: #FAF6F0;         /* 宣纸白 */
+  --color-paper-warm: #F5EDE0;          /* 暖宣 */
+  --color-paper-cream: #EDE4D3;         /* 米黄 */
+  --color-gold-ancient: #C9A227;        /* 古金 */
+  --color-gold-bright: #D4AF37;         /* 明金 */
+  --color-jade-green: #2D5A4A;          /* 青玉 */
+  --color-cloud-blue: #4A6B8A;          /* 云青 */
+  --color-bamboo-green: #5D7B6F;        /* 竹青 */
+  --color-sandalwood: #76604E;          /* 檀色 */
+
+  /* 深色模式配色 - 夜读书斋 */
+  --color-night-ink: #0D0D0D;           /* 浓墨 */
+  --color-night-paper: #1A1815;         /* 夜宣 */
+  --color-night-surface: #252320;       /* 暗檀 */
+  --color-night-elevated: #2D2A26;      /* 微明 */
+  --color-night-border: #3D3A35;        /* 界线 */
+  --color-night-text: #E8E4DC;          /* 月白 */
+  --color-night-muted: #9A958C;         /* 烟灰 */
+
+  /* 字体系统 - 书院字体 */
+  --font-display: 'Ma Shan Zheng', 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+  --font-heading: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-body: 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-accent: 'ZCOOL QingKe HuangYou', cursive;
+}
+
+/* ==================== 根变量定义 ==================== */
+:root {
+  /* 背景层次 */
+  --bg-primary: var(--color-paper-white);
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: var(--color-paper-warm);
+  --bg-subtle: var(--color-paper-cream);
+
+  /* 文字层次 */
+  --text-primary: var(--color-ink-black);
+  --text-secondary: var(--color-ink-light);
+  --text-muted: var(--color-ink-muted);
+  --text-accent: var(--color-yulin-red);
+
+  /* 边框与分割 */
+  --border-color: rgba(139, 35, 35, 0.12);
+  --border-subtle: rgba(139, 35, 35, 0.06);
+  --border-strong: rgba(139, 35, 35, 0.25);
+
+  /* 主题色 */
+  --accent: var(--color-yulin-red);
+  --accent-light: var(--color-yulin-crimson);
+  --accent-gold: var(--color-gold-ancient);
+  --accent-jade: var(--color-jade-green);
+
+  /* 阴影 - 柔和的水墨晕染感 */
+  --shadow-soft: 0 4px 24px rgba(26, 26, 26, 0.06), 0 1px 4px rgba(139, 35, 35, 0.04);
+  --shadow-medium: 0 8px 32px rgba(26, 26, 26, 0.08), 0 2px 8px rgba(139, 35, 35, 0.06);
+  --shadow-strong: 0 16px 48px rgba(26, 26, 26, 0.12), 0 4px 16px rgba(139, 35, 35, 0.08);
+  --shadow-ink: 0 4px 20px rgba(26, 26, 26, 0.15);
+
+  /* 印章阴影 */
+  --shadow-seal: 2px 2px 0 rgba(139, 35, 35, 0.2), -1px -1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* 深色模式 - 夜读书斋 */
+[data-theme="dark"] {
+  --bg-primary: var(--color-night-ink);
+  --bg-surface: var(--color-night-paper);
+  --bg-elevated: var(--color-night-surface);
+  --bg-muted: var(--color-night-elevated);
+  --bg-subtle: #1F1D1A;
+
+  --text-primary: var(--color-night-text);
+  --text-secondary: #C5C1B8;
+  --text-muted: var(--color-night-muted);
+  --text-accent: var(--color-gold-bright);
+
+  --border-color: rgba(232, 228, 220, 0.08);
+  --border-subtle: rgba(232, 228, 220, 0.04);
+  --border-strong: rgba(232, 228, 220, 0.15);
+
+  --accent: var(--color-gold-ancient);
+  --accent-light: var(--color-gold-bright);
+  --accent-gold: var(--color-yulin-red);
+
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-strong: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --shadow-ink: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== 基础样式重置 ==================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.4s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 宣纸纹理背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 水墨晕染背景效果 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 80% at 0% 0%, rgba(139, 35, 35, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 100% 100%, rgba(201, 162, 39, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(45, 90, 74, 0.02) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] body::before {
+  opacity: 0.03;
+}
+
+[data-theme="dark"] body::after {
+  background:
+    radial-gradient(ellipse 100% 80% at 0% 0%, rgba(201, 162, 39, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 100% 100%, rgba(139, 35, 35, 0.08) 0%, transparent 50%);
+}
+
+/* ==================== 字体样式 ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* 书法标题样式 */
+.calligraphy-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* ==================== 文字选中样式 ==================== */
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+[data-theme="dark"] ::selection {
+  background: var(--accent-gold);
+  color: var(--color-ink-black);
+}
+
+/* ==================== 动画关键帧 ==================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes inkSpread {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes brushStroke {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.2) rotate(-5deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(0.95) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes inkDrop {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* 书卷展开动画 */
+@keyframes scrollUnfold {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ==================== 动画类 ==================== */
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animate-slide-left {
+  animation: slideLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animate-ink-spread {
+  animation: inkSpread 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-brush-stroke {
+  animation: brushStroke 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-seal-stamp {
+  animation: sealStamp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-scroll-unfold {
+  animation: scrollUnfold 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 延迟类 */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* ==================== 卡片样式 ==================== */
+/* 宣纸卡片 - 基础 */
+.paper-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+/* 添加宣纸纹理 */
+.paper-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* 玻璃卡片 - 现代感 */
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme="dark"] .glass-card {
+  background: rgba(26, 24, 21, 0.8);
+  border-color: var(--border-color);
+}
+
+/* 书卷卡片 - 传统感 */
+.scroll-card {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-muted) 100%);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-gold), var(--accent));
+}
+
+/* 印章卡片 */
+.seal-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-seal);
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* ==================== 按钮样式 ==================== */
+/* 主按钮 - 朱砂印章风格 */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 35, 35, 0.35);
+}
+
+.btn-primary:hover::before {
+  transform: translateX(100%);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-muted);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 印章按钮 */
+.btn-seal {
+  background: transparent;
+  color: var(--accent);
+  padding: 8px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  letter-spacing: 0.15em;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.btn-seal:hover {
+  background: var(--accent);
+  color: white;
+  box-shadow: var(--shadow-seal);
+}
+
+/* ==================== 输入框样式 ==================== */
+.input-field {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 35, 35, 0.08);
+}
+
+[data-theme="dark"] .input-field:focus {
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ==================== 装饰元素 ==================== */
+/* 印章装饰 */
+.seal-decoration {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seal-decoration::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  opacity: 0.3;
+  transform: rotate(3deg);
+}
+
+/* 毛笔下划线 */
+.brush-underline {
+  position: relative;
+}
+
+.brush-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--accent) 10%,
+    var(--accent) 90%,
+    transparent 100%
+  );
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+/* 传统分割线 */
+.divider-traditional {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--border-color) 20%,
+    var(--border-color) 80%,
+    transparent 100%
+  );
+}
+
+.divider-traditional::before {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8px;
+  color: var(--accent);
+  background: var(--bg-surface);
+  padding: 0 12px;
+}
+
+/* 角装饰 */
+.corner-decoration {
+  position: relative;
+}
+
+.corner-decoration::before,
+.corner-decoration::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent);
+  opacity: 0.3;
+}
+
+.corner-decoration::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-decoration::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+/* ==================== 渐变文字 ==================== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="dark"] .text-gradient {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==================== 背景纹理 ==================== */
+/* 点阵纹理 */
+.pattern-dots {
+  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 网格纹理 */
+.pattern-grid {
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* 传统云纹 */
+.pattern-cloud {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30c-5 0-10-5-10-10s5-10 10-10 10 5 10 10c5 0 10 5 10 10s-5 10-10 10c0 5-5 10-10 10s-10-5-10-10c-5 0-10-5-10-10s5-10 10-10' fill='none' stroke='%238B2323' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+}
+
+/* 回纹 */
+.pattern-meander {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h10v10H0zM10 10h10v10H10zM20 0h10v10H20zM30 10h10v10H30zM0 20h10v10H0zM10 30h10v10H10zM20 20h10v10H20zM30 30h10v10H30z' fill='none' stroke='%238B2323' stroke-width='0.3' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* ==================== 滚动条样式 ==================== */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==================== 骨架屏 ==================== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-muted) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ==================== 渐变边框 ==================== */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-gold));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ==================== 光效 ==================== */
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  transform: rotate(30deg);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* ==================== 图标发光 ==================== */
+.icon-glow {
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+/* ==================== 水墨扩散效果 ==================== */
+.ink-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ink-ripple::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.6s ease;
+}
+
+.ink-ripple:hover::after {
+  animation: inkDrop 0.6s ease-out;
+}
+
+/* ==================== 标签样式 ==================== */
+.tag-traditional {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: rgba(139, 35, 35, 0.08);
+  border: 1px solid rgba(139, 35, 35, 0.2);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+[data-theme="dark"] .tag-traditional {
+  background: rgba(201, 162, 39, 0.1);
+  border-color: rgba(201, 162, 39, 0.25);
+  color: var(--accent);
+}
+
+/* ==================== 徽章样式 ==================== */
+.badge-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  box-shadow: var(--shadow-seal);
+}
+
+/* ==================== 响应式工具类 ==================== */
+@media (max-width: 768px) {
+  .calligraphy-title {
+    letter-spacing: 0.08em;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 10px 20px;
+  }
+}
